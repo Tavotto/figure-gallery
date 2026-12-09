@@ -31,7 +31,7 @@ Start from [`gallery/_template/`](gallery/_template/).
 ## Running an example
 
 ```sh
-python -m venv .venv && .venv/bin/pip install numpy pandas matplotlib
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
 cd gallery/<field>/<short-name>
 ../../../.venv/bin/python figure.py
 ```

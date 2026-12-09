@@ -9,6 +9,9 @@ from open data, each with a script and an English walkthrough.
    **Figure proposal** issue describing the figure you want to add.
 2. Wait for a maintainer to confirm the proposal before you spend time on it,
    so two people do not build the same figure.
+3. Comment on the issue to ask to be assigned, and work on one issue at a
+   time. Pull requests for an issue that is assigned to someone else, or that
+   has no confirmed issue, may be closed.
 
 ## Rules for every entry
 
@@ -25,8 +28,13 @@ from open data, each with a script and an English walkthrough.
 
 ### The script
 
-- `figure.py` uses only numpy, pandas, scipy and matplotlib, reads files from
-  `data/` with paths relative to the script, and runs with `python figure.py`.
+- `figure.py` uses only numpy, pandas, scipy and matplotlib (the versions in
+  [`requirements.txt`](requirements.txt)) plus a few standard modules such as
+  `pathlib`, `csv` and `math`. It reads files from `data/` with paths relative
+  to the script, never downloads anything, and runs with `python figure.py`.
+- It saves its output as `before.png` next to the script.
+- Data files are CSV, TSV, JSON or plain text, under 2 MB each and 5 MB per
+  entry. If a dataset is larger, commit the subset the figure needs.
 - Keep it readable. A researcher should be able to adapt it to their own data.
 
 ### The walkthrough
@@ -40,10 +48,47 @@ from open data, each with a script and an English walkthrough.
 ## Pull requests
 
 - One figure per pull request. Copy `gallery/_template/` to
-  `gallery/<field>/<short-name>/` and fill it in.
-- Run `python figure.py` from a clean environment before you push.
+  `gallery/<field>/<short-name>/` (lowercase words joined by hyphens) and fill
+  it in.
+- Fill in the pull request template, including the checklist.
 - Be patient with review: maintainers may ask for changes to the data source,
   the script or the wording.
+
+## Automatic checks
+
+Every pull request runs two checks. Run them yourself before you push:
+
+```sh
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/check_entries.py gallery/<field>/<short-name>
+.venv/bin/python scripts/reproduce.py gallery/<field>/<short-name>
+```
+
+- **Entry rules** checks the folder layout, the file types and sizes, the
+  imports in the script, the licence in `SOURCE.md`, and that the walkthrough
+  is filled in (at least 150 words, no template text left).
+- **Figure reproduces** runs `figure.py` from a clean copy with the versions in
+  `requirements.txt` and checks that it draws a `before.png` of the same size
+  as the one you committed.
+
+A maintainer reviews the figure and the walkthrough once both checks pass.
+
+## Use of AI tools
+
+You may use AI assistants, but you are responsible for everything you submit:
+you must understand it, have run it, and be able to explain it in review. Say
+in the pull request which tools you used and for what. Pull requests that look
+generated without care (for example invented data sources, scripts that do
+not run, or walkthroughs that do not match the figure) will be closed.
+
+## Winter of Code 6.0
+
+This repository takes part in [Winter of Code 6.0](https://www.winter-of-code-6.tech/).
+Students apply through the programme, following its timeline. During the
+coding phase our mentor works with up to two selected students. Everyone else
+is still welcome to contribute: your pull requests are reviewed in the same way
+as any other contribution. Questions about the programme itself go to the
+Winter of Code Discord; questions about a figure go in its issue.
 
 ## Licence of your contribution
 
