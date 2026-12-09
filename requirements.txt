@@ -1,0 +1,6 @@
+# The only libraries a gallery figure may use. CI runs every figure with these
+# exact versions, so before.png is reproducible.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+matplotlib==3.11.2
