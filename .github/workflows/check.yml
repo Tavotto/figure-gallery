@@ -43,7 +43,7 @@ jobs:
             python scripts/check_entries.py --list > "$RUNNER_TEMP/entries.txt"
             python scripts/check_entries.py
           fi
-          echo "entries=$(tr '\n' ' ' < "$RUNNER_TEMP/entries.txt")" >> "$GITHUB_OUTPUT"
+          echo "entries=$(xargs < "$RUNNER_TEMP/entries.txt")" >> "$GITHUB_OUTPUT"
 
   reproduce:
     name: Figure reproduces

@@ -280,7 +280,8 @@ def main(argv: list[str] | None = None) -> int:
         entries = [ROOT / e if not Path(e).is_absolute() else Path(e) for e in args.entries] or all_entries()
 
     if args.list:
-        print("\n".join(str(e.relative_to(ROOT)) for e in entries))
+        for e in entries:
+            print(e.relative_to(ROOT))
         return 0
 
     for e in entries:
