@@ -114,6 +114,13 @@ class CheckEntriesTest(unittest.TestCase):
         (self.entry / "original-figure.jpg").write_bytes(b"x")
         self.assertError("unexpected file")
 
+    def test_tavotto_project_files_ignored(self) -> None:
+        export = self.entry / "tavottofile" / "export"
+        export.mkdir(parents=True)
+        (export / "after.png").write_bytes(tiny_png())
+        (self.entry / "tavotto_registry.json").write_text("{}")
+        self.assertEqual(self.errors(), [])
+
     def test_data_type_and_size(self) -> None:
         (self.entry / "data" / "big.csv").write_bytes(b"0" * (ce.MAX_DATA_FILE + 1))
         (self.entry / "data" / "table.xlsx").write_bytes(b"x")

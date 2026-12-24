@@ -42,20 +42,23 @@ error alone would sound too certain.
 
 ## Finishing it in Tavotto
 
-1. Open `figure.py` in Tavotto.
-2. Set **Figure size** to 80 × 80 mm.
-3. Set **Axes box** to left 0.18, bottom 0.14, width 0.79, height 0.83, so the
-   plot fills the smaller page.
-4. Set **Font size** to 9 for both axis labels, and 8 for the tick labels and
-   the legend.
-5. Set **Tick direction** to inward on both axes.
-6. Legend: turn **Frame** off, set **Location** to "Upper right",
-   **Handle length** to 1.4 and **Row spacing** to 0.3.
-7. Set **Marker size** to 3 for both sets of points.
-8. Change the points to blue `#0072B2` and the fitted line to orange-red
-   `#D55E00`, two colours that stay distinct for colour-blind readers.
-9. Set **Line width** of the cutoff line to 1.
-10. Export as PNG at 600 dpi.
+1. Open `figure.py` in Tavotto and make the figure editable at 100% scale, as
+   described in the [student guide](../../../docs/winter-of-code.md#finishing-a-figure-in-tavotto).
+2. **Whole figure:** set **Figure size** to 80 × 80 mm. The legend now covers the
+   data and the labels are cut off. That is what this figure would really look
+   like in a column, and the next steps repair it.
+3. **Axis labels:** set **Size** to 9 pt for both.
+4. **X and Y axis ticks:** set **Font size** to 8 pt and **Direction** to inward.
+5. **Points:** set **Marker size** to 3 pt for both series.
+6. **Colours:** change the filled points to blue `#0072B2` and the fitted line to
+   orange-red `#D55E00`, two colours that stay distinct for colour-blind readers.
+7. **Cutoff line:** set **Line width** to 1 pt.
+8. **Legend:** set **Size** to 8 pt and **Location** to upper right, and turn
+   **Frame** off. Under **Spacing**, set **Handle length** to 1.4 and
+   **Row spacing** to 0.3.
+9. **Axes 1:** drag the corners until all labels fit. The axes end up about
+   63 × 66 mm.
+10. **Export** as PNG at 600 dpi, named `after`.
 
 The check before export gave one suggestion: the fitted line has no confidence
 band. I left it that way for the reason given under "Three decisions".

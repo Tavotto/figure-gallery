@@ -29,6 +29,8 @@ GALLERY = ROOT / "gallery"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUIRED = ("figure.py", "README.md", "SOURCE.md", "before.png", "after.png")
 SECOND_REVIEW = {"README.md", "after.png"}  # may be unfinished in a draft pull request
+# Written by Tavotto next to figure.py; .gitignore keeps them out of commits.
+TAVOTTO_FILES = {"tavottofile", "tavotto_registry.json"}
 DATA_SUFFIXES = {".csv", ".tsv", ".txt", ".json"}
 MAX_DATA_FILE = 2 * 1024 * 1024
 MAX_DATA_TOTAL = 5 * 1024 * 1024
@@ -159,6 +161,8 @@ def check_entry(entry: Path, todo: list[str] | None = None) -> list[str]:
         if f.is_dir() or "__pycache__" in f.parts:
             continue
         frel = f.relative_to(entry)
+        if frel.parts[0] in TAVOTTO_FILES:
+            continue
         if frel.parts[0] == "data" and len(frel.parts) == 2:
             if f.suffix.lower() not in DATA_SUFFIXES:
                 errors.append(f"{rel}/{frel}: data files must be {', '.join(sorted(DATA_SUFFIXES))}")

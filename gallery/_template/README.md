@@ -26,6 +26,8 @@ answer; we want to see how you thought about it. -->
 
 ## Finishing it in Tavotto
 
+<!-- How to open, edit and export: docs/winter-of-code.md -->
+
 1. Open `figure.py` in Tavotto.
 2. <Each change you made, one step per line.>
 3. Export with the publication profile you used (<e.g. single column, 300 dpi>).

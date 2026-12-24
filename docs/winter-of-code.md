@@ -69,13 +69,30 @@ first. It shows the depth we expect, not a style to copy.
 1. **Install.** Download the macOS or Windows app from the
    [latest release](https://github.com/Tavotto/Tavotto/releases/latest). On Linux,
    run `pipx install tavotto`. Everything the gallery needs is free.
-2. **Open.** Drag your `figure.py` onto the window. The short guided tour is
-   worth doing once.
-3. **Edit.** Double-click the figure to edit inside it. Set the final size in
-   millimetres first, because it changes how everything else looks. Then adjust
-   text, legend, markers and colours. Write down each change for your README.
-4. **Check and export.** Press **Export** and read the findings before you
-   continue. Export a PNG and save it in your entry as `after.png`.
+2. **Open.** Drag your `figure.py` onto the window, or open the folder it is in,
+   then open `before.png`. The short guided tour is worth doing once. You can
+   change the language in **Settings**.
+3. **Make it editable.** Select the figure and press **Edit figure elements**.
+   Tavotto redraws it from your script. Depending on the figure, it may first ask
+   you to compare the original with the redraw: check that they show the same
+   thing and choose **Edit from the redraw**. Or it may say that the PNG cannot be safely
+   redrawn: choose **Rebuild as editable figure**. If you then see two copies side
+   by side, press **Edit separately**. `before.png` itself never changes.
+4. **Go back to 100%.** Tavotto may shrink the figure to fit its page, and then
+   every font size you read or type is off. Press **Leave figure editing**, and in
+   **Properties** press **Original size**. **Scale** should now say 100%. Press
+   **Edit figure elements** again.
+5. **Edit.** Open **Elements** on the left and click what you want to change; its
+   settings appear on the right. Select **Whole figure** and set the final size in
+   millimetres first, because that changes how everything else looks. Then adjust
+   the text, legend, markers and colours. Drag the corners of the axes until every
+   label fits. Write down each change for your README.
+6. **Check and export.** Press **Export** and read the checks. Name the file
+   `after`, select PNG only, and export. Copy `tavottofile/export/after.png` into
+   your entry folder, next to `before.png`.
+
+Tavotto keeps its own files in `tavottofile/` and `tavotto_registry.json`. Git
+and our checks ignore them, so leave them where they are.
 
 Change the data, the calculation or what is plotted in `figure.py`, not in
 Tavotto.
