@@ -41,6 +41,15 @@ cd gallery/<field>/<short-name>
 ../../../.venv/bin/python figure.py
 ```
 
+On Windows (PowerShell):
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+cd gallery\<field>\<short-name>
+..\..\..\.venv\Scripts\python figure.py
+```
+
 To finish the figure the way the walkthrough describes, install Tavotto from
 its [latest release](https://github.com/Tavotto/Tavotto/releases/latest)
 (macOS and Windows installers, or `pipx install tavotto` on Linux) and open

@@ -76,6 +76,15 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/reproduce.py gallery/<field>/<short-name>
 ```
 
+On Windows (PowerShell):
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python scripts\check_entries.py gallery\<field>\<short-name>
+.venv\Scripts\python scripts\reproduce.py gallery\<field>\<short-name>
+```
+
 - **Entry rules** checks the folder layout, the file types and sizes, the
   imports in the script, the licence in `SOURCE.md`, and that the walkthrough
   is filled in (at least 150 words, the three decisions, no template text left).
