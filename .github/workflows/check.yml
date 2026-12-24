@@ -2,6 +2,9 @@ name: Check entries
 
 on:
   pull_request:
+    # A draft may leave after.png and README.md unfinished, so check again when
+    # it is marked ready for review.
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   push:
     branches: [main]
 
@@ -33,12 +36,13 @@ jobs:
         id: pick
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
+          DRAFT: ${{ github.event.pull_request.draft && '--draft' || '' }}
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             git diff --name-only "$BASE"...HEAD > "$RUNNER_TEMP/changed.txt"
             echo "Changed files:"; cat "$RUNNER_TEMP/changed.txt"
             python scripts/check_entries.py --changed "$RUNNER_TEMP/changed.txt" --list > "$RUNNER_TEMP/entries.txt"
-            python scripts/check_entries.py --changed "$RUNNER_TEMP/changed.txt"
+            python scripts/check_entries.py $DRAFT --changed "$RUNNER_TEMP/changed.txt"
           else
             python scripts/check_entries.py --list > "$RUNNER_TEMP/entries.txt"
             python scripts/check_entries.py

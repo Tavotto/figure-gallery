@@ -40,7 +40,7 @@ GOOD_SOURCE = """# Source
 - **Data:** Example series, Example Agency, 2025. https://example.org/data
 - **Data licence:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 """
-GOOD_README = "# Example\n\n![Script output](before.png)\n\n![Tavotto export](after.png)\n\n" + (
+GOOD_README = "# Example\n\n## Three decisions\n\n![Script output](before.png)\n\n![Tavotto export](after.png)\n\n" + (
     "This walkthrough explains what the figure shows and what changed. " * 20
 )
 
@@ -114,6 +114,13 @@ class CheckEntriesTest(unittest.TestCase):
         (self.entry / "original-figure.jpg").write_bytes(b"x")
         self.assertError("unexpected file")
 
+    def test_tavotto_project_files_ignored(self) -> None:
+        export = self.entry / "tavottofile" / "export"
+        export.mkdir(parents=True)
+        (export / "after.png").write_bytes(tiny_png())
+        (self.entry / "tavotto_registry.json").write_text("{}")
+        self.assertEqual(self.errors(), [])
+
     def test_data_type_and_size(self) -> None:
         (self.entry / "data" / "big.csv").write_bytes(b"0" * (ce.MAX_DATA_FILE + 1))
         (self.entry / "data" / "table.xlsx").write_bytes(b"x")
@@ -156,6 +163,36 @@ class CheckEntriesTest(unittest.TestCase):
     def test_short_readme(self) -> None:
         (self.entry / "README.md").write_text("# T\n\nbefore.png after.png\n")
         self.assertError("words; the walkthrough needs")
+
+    def test_three_decisions_required(self) -> None:
+        (self.entry / "README.md").write_text(GOOD_README.replace("## Three decisions", ""))
+        self.assertError("missing the '## Three decisions' section")
+
+    def make_unfinished(self) -> None:
+        (self.entry / "after.png").unlink()
+        (self.entry / "README.md").write_text("# <Figure title>\n")
+
+    def test_draft_lists_unfinished_parts(self) -> None:
+        self.make_unfinished()
+        todo: list[str] = []
+        self.assertEqual(ce.check_entry(self.entry, todo), [])
+        for needle in ("missing after.png", "<Figure title>", "Three decisions", "words"):
+            self.assertTrue(any(needle in t for t in todo), f"{needle!r} not in {todo}")
+
+    def test_unfinished_fails_unless_draft(self) -> None:
+        self.make_unfinished()
+        entry = str(self.entry)
+        self.assertEqual(ce.main(["--draft", entry]), 0)
+        self.assertEqual(ce.main([entry]), 1)
+
+    def test_draft_still_checks_data_and_script(self) -> None:
+        self.make_unfinished()
+        (self.entry / "before.png").unlink()
+        (self.entry / "SOURCE.md").write_text(GOOD_SOURCE.replace("CC BY 4.0", "CC BY-NC 4.0"))
+        (self.entry / "figure.py").write_text("import requests\n" + GOOD_FIGURE)
+        errs = ce.check_entry(self.entry, [])
+        for needle in ("missing before.png", "does not allow us", "import of 'requests'"):
+            self.assertTrue(any(needle in e for e in errs), f"{needle!r} not in {errs}")
 
     def test_generated_data_allowed(self) -> None:
         for f in (self.entry / "data").iterdir():
