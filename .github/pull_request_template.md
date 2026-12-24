@@ -13,7 +13,15 @@ Closes #<!-- issue number; the proposal must be confirmed by a maintainer first 
 
 **Data source and licence:**
 
+## Which review is this?
+
+- [ ] **First review** (draft pull request): the data, `SOURCE.md`, `figure.py` and `before.png`.
+- [ ] **Second review** (ready for review): everything, with `after.png` and the finished walkthrough.
+
 ## Checklist
+
+For a first review, leave the `after.png` item unticked.
+
 
 - [ ] This pull request adds or changes **one** gallery entry.
 - [ ] The data is openly licensed, and `SOURCE.md` gives the link and the licence.

@@ -43,6 +43,9 @@ from open data, each with a script and an English walkthrough.
   output gets wrong for publication (font sizes, legend placement, panel
   layout, column width, colour choices, and so on), and what you changed in
   Tavotto.
+- Fill in **Three decisions**: three choices you made about the data, the method
+  or the design, each with an alternative you considered and why you did not
+  use it. Add one or two sentences on what the figure cannot tell the reader.
 - Add `before.png` (script output) and `after.png` (Tavotto export).
 
 ## Pull requests
@@ -51,12 +54,21 @@ from open data, each with a script and an English walkthrough.
   `gallery/<field>/<short-name>/` (lowercase words joined by hyphens) and fill
   it in.
 - Fill in the pull request template, including the checklist.
+- Work in two steps, so you do not polish a figure that still has to change:
+  1. **First review.** Open a **draft** pull request with the data, `SOURCE.md`,
+     `figure.py` and `before.png`. The checks list what is left to do in
+     `README.md` and `after.png` without failing.
+  2. **Second review.** After the maintainer agrees with the data and the chart,
+     finish the figure in Tavotto, complete the walkthrough and mark the pull
+     request **Ready for review**. Now every rule applies.
 - Be patient with review: maintainers may ask for changes to the data source,
   the script or the wording.
 
 ## Automatic checks
 
-Every pull request runs two checks. Run them yourself before you push:
+Every pull request runs two checks. If this is your first pull request here, they
+start after a maintainer approves the run. Run them yourself before you push
+(use Python 3.12, and add `--draft` to `check_entries.py` for a first review):
 
 ```sh
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -66,7 +78,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 - **Entry rules** checks the folder layout, the file types and sizes, the
   imports in the script, the licence in `SOURCE.md`, and that the walkthrough
-  is filled in (at least 150 words, no template text left).
+  is filled in (at least 150 words, the three decisions, no template text left).
 - **Figure reproduces** runs `figure.py` from a clean copy with the versions in
   `requirements.txt` and checks that it draws a `before.png` of the same size
   as the one you committed.
@@ -84,6 +96,8 @@ not run, or walkthroughs that do not match the figure) will be closed.
 ## Winter of Code 6.0
 
 This repository takes part in [Winter of Code 6.0](https://www.winter-of-code-6.tech/).
+Start with the [student guide](docs/winter-of-code.md): dates, how to write a
+proposal, and how to finish a figure in Tavotto.
 Students apply through the programme, following its timeline. During the
 coding phase our mentor works with up to two selected students. Everyone else
 is still welcome to contribute: your pull requests are reviewed in the same way

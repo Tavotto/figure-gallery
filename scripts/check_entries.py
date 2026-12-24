@@ -7,6 +7,9 @@ Usage:
                                                       # by the paths listed in FILE
                                                       # (one per line), and the
                                                       # one-figure-per-PR rule
+    python scripts/check_entries.py --draft ...       # first review: list what is
+                                                      # left to finish (after.png,
+                                                      # README.md) without failing
 
 Exits 1 if any entry breaks a rule. Uses only the Python standard library.
 """
@@ -25,6 +28,7 @@ GALLERY = ROOT / "gallery"
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUIRED = ("figure.py", "README.md", "SOURCE.md", "before.png", "after.png")
+SECOND_REVIEW = {"README.md", "after.png"}  # may be unfinished in a draft pull request
 DATA_SUFFIXES = {".csv", ".tsv", ".txt", ".json"}
 MAX_DATA_FILE = 2 * 1024 * 1024
 MAX_DATA_TOTAL = 5 * 1024 * 1024
@@ -128,8 +132,14 @@ def check_python(path: Path, errors: list[str]) -> None:
                 )
 
 
-def check_entry(entry: Path) -> list[str]:
+def check_entry(entry: Path, todo: list[str] | None = None) -> list[str]:
+    """Return the broken rules.
+
+    With a `todo` list (a draft pull request), what belongs to the second review,
+    a missing after.png and an unfinished README.md, goes there instead.
+    """
     errors: list[str] = []
+    unfinished = errors if todo is None else todo
     rel = entry.relative_to(ROOT)
     parts = entry.relative_to(GALLERY).parts
     if len(parts) != 2:
@@ -142,7 +152,7 @@ def check_entry(entry: Path) -> list[str]:
 
     for name in REQUIRED:
         if not (entry / name).is_file():
-            errors.append(f"{rel}: missing {name}")
+            (unfinished if name in SECOND_REVIEW else errors).append(f"{rel}: missing {name}")
 
     data_total = 0
     for f in sorted(entry.rglob("*")):
@@ -220,13 +230,15 @@ def check_entry(entry: Path) -> list[str]:
     if readme.is_file():
         text = readme.read_text(encoding="utf-8")
         for ph in placeholders(text):
-            errors.append(f"{rel}/README.md: template text {ph} is still there")
+            unfinished.append(f"{rel}/README.md: template text {ph} is still there")
         for img in ("before.png", "after.png"):
             if img not in text:
-                errors.append(f"{rel}/README.md: should show {img}")
+                unfinished.append(f"{rel}/README.md: should show {img}")
+        if not re.search(r"^## Three decisions\s*$", text, flags=re.M):
+            unfinished.append(f"{rel}/README.md: missing the '## Three decisions' section")
         words = len(re.findall(r"[A-Za-z]+", re.sub(r"```.*?```", "", text, flags=re.S)))
         if words < MIN_README_WORDS:
-            errors.append(
+            unfinished.append(
                 f"{rel}/README.md: {words} words; the walkthrough needs at least {MIN_README_WORDS} "
                 "(what the figure shows, what the script output gets wrong, what you changed)"
             )
@@ -260,10 +272,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("entries", nargs="*")
     ap.add_argument("--changed", help="file listing the paths changed by a pull request")
     ap.add_argument("--list", action="store_true", help="print the entries to check and exit")
+    ap.add_argument(
+        "--draft", action="store_true", help="report unfinished README.md and after.png without failing"
+    )
     args = ap.parse_args(argv)
 
     errors: list[str] = []
     notes: list[str] = []
+    todo: list[str] = []
     if args.changed:
         changed = [line.strip() for line in Path(args.changed).read_text().splitlines() if line.strip()]
         entries, outside, errors = entries_from_changed(changed)
@@ -285,7 +301,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     for e in entries:
-        errors.extend(check_entry(e.resolve()))
+        errors.extend(check_entry(e.resolve(), todo if args.draft else None))
+    for t in todo:
+        print(f"::notice::still to do before the second review: {t}")
     for n in notes:
         print(f"::notice::{n}")
     for e in errors:
