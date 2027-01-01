@@ -11,7 +11,7 @@ the two differ, the website is right.
 
 | Date | What happens |
 | --- | --- |
-| Until 31 December 2026 | Register on [Devfolio](https://woc6.devfolio.co/) |
+| Until 10 January 2027, 23:59 (India time) | Register on [Devfolio](https://woc6.devfolio.co/); see the [live schedule](https://woc6.devfolio.co/schedule) |
 | 10–20 January 2027 | Write your proposal |
 | 25–31 January | Community bonding: set up Tavotto, finish one simple figure |
 | 1 February – 15 March | Coding phase |
